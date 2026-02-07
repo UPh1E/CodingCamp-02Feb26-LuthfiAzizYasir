@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen flex items-center justify-center p-5" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);">
+    <div class="w-full max-w-2xl">
+        <div class="rounded-2xl shadow-2xl p-8" style="background: rgba(42, 55, 79, 0.95);">
+            <h1 class="text-white text-3xl font-medium text-center mb-6">Todo List</h1>
+            
+            <!-- Input Section -->
+            <div class="flex gap-3 mb-5">
+                <input 
+                    type="text" 
+                    id="taskInput" 
+                    placeholder="Add a todo"
+                    class="flex-1 px-4 py-3 border rounded-lg text-white text-sm outline-none focus:border-purple-400 transition placeholder-white"
+                    style="background: rgba(60, 75, 100, 0.8); border-color: rgba(255, 255, 255, 0.1); opacity: 1;"
+                >
+                <input 
+                    type="date" 
+                    id="dateInput"
+                    class="px-4 py-3 border rounded-lg text-white text-sm outline-none focus:border-purple-400 transition cursor-pointer"
+                    style="background: rgba(60, 75, 100, 0.8); border-color: rgba(255, 255, 255, 0.1);"
+                >
+                <button 
+                    id="addBtn"
+                    class="w-12 h-12 rounded-lg text-white text-2xl font-light hover:shadow-lg hover:-translate-y-0.5 transition-all active:translate-y-0"
+                    style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);"
+                >
+                    +
+                </button>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="mb-4">
+                <button 
+                    id="filterAll"
+                    class="px-5 py-2 border rounded-md text-xs font-semibold tracking-wider transition"
+                    style="background: rgba(139, 92, 246, 0.3); border-color: rgba(139, 92, 246, 0.5); color: #c4b5fd;"
+                    onmouseover="this.style.background='rgba(139, 92, 246, 0.5)'; this.style.color='#ffffff';"
+                    onmouseout="this.style.background='rgba(139, 92, 246, 0.3)'; this.style.color='#c4b5fd';"
+                >
+                    FILTER ALL
+                </button>
+            </div>
+
+            <!-- Table Section -->
+            <div class="rounded-xl overflow-hidden" style="background: rgba(15, 23, 42, 0.5);">
+                <!-- Table Header -->
+                <div class="grid grid-cols-12 gap-3 px-5 py-4 border-b" style="background: rgba(15, 23, 42, 0.6); border-color: rgba(255, 255, 255, 0.1);">
+                    <div class="col-span-4 text-xs font-semibold tracking-wide" style="color: #94a3b8;">TASK</div>
+                    <div class="col-span-3 text-xs font-semibold tracking-wide" style="color: #94a3b8;">DUE DATE</div>
+                    <div class="col-span-2 text-xs font-semibold tracking-wide" style="color: #94a3b8;">STATUS</div>
+                    <div class="col-span-3 text-xs font-semibold tracking-wide" style="color: #94a3b8;">ACTIONS</div>
+                </div>
+                
+                <!-- Task List -->
+                <div id="taskList" class="min-h-[100px]">
+                    <div class="text-center py-10 text-sm" style="color: rgba(255, 255, 255, 0.4);">No task found</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
